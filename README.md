@@ -13,7 +13,7 @@ Static analysis site for the collected OpenRouter model catalog.
 ## Rebuild the derived dataset
 
 ```bash
-cd /Users/superone77/Projects/ScreenAI/openrouter-model-analysis
+cd openrouter-model-analysis
 python3 scripts/build_openrouter_analysis_data.py
 ```
 
@@ -22,7 +22,7 @@ python3 scripts/build_openrouter_analysis_data.py
 This page uses `fetch()` to load `./data/openrouter_models_derived.json`, so serve it over HTTP.
 
 ```bash
-cd /Users/superone77/Projects/ScreenAI/openrouter-model-analysis
+cd openrouter-model-analysis
 python3 -m http.server 4173
 ```
 
