@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenRouter Model Analysis</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script defer type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__title">
+          <p class="eyebrow">Decision Workspace</p>
+          <h1>OpenRouter Model Analysis</h1>
+          <p class="subtitle">
+            Filter models, compare providers, and inspect the price-capability tradeoffs behind
+            model selection.
+          </p>
+        </div>
+        <div class="topbar__actions">
+          <label class="search-field">
+            <span>Search</span>
+            <input data-role="search" type="search" placeholder="Model, author, series" />
+          </label>
+          <div class="dataset-meta">
+            <span data-role="dataset-time">Loading dataset...</span>
+            <button data-role="reset-filters" type="button">Reset filters</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="compare-tray" data-role="compare-tray"></section>
+
+      <main class="layout">
+        <aside class="filters" data-role="filters">
+          <div class="filters__header">
+            <h2>Filters</h2>
+            <button class="filters__toggle" data-role="filters-toggle" type="button">
+              Hide
+            </button>
+          </div>
+
+          <section class="filter-group">
+            <h3>Capabilities</h3>
+            <label><input data-filter="freeOnly" type="checkbox" /> Free only</label>
+            <label><input data-filter="toolsOnly" type="checkbox" /> Supports tools</label>
+            <label><input data-filter="reasoningOnly" type="checkbox" /> Supports reasoning</label>
+            <label><input data-filter="structuredOnly" type="checkbox" /> Structured outputs</label>
+            <label><input data-filter="cacheOnly" type="checkbox" /> Prompt caching</label>
+          </section>
+
+          <section class="filter-group">
+            <h3>Input modalities</h3>
+            <div class="chip-list" data-role="input-modalities"></div>
+          </section>
+
+          <section class="filter-group">
+            <h3>Output modalities</h3>
+            <div class="chip-list" data-role="output-modalities"></div>
+          </section>
+
+          <section class="filter-group">
+            <h3>Authors</h3>
+            <div class="checkbox-list" data-role="authors"></div>
+          </section>
+
+          <section class="filter-group">
+            <h3>Ranges</h3>
+            <div class="range-grid">
+              <label>
+                <span>Input $/M</span>
+                <div class="range-pair">
+                  <input data-range="promptMin" type="number" step="0.01" placeholder="Min" />
+                  <input data-range="promptMax" type="number" step="0.01" placeholder="Max" />
+                </div>
+              </label>
+              <label>
+                <span>Output $/M</span>
+                <div class="range-pair">
+                  <input data-range="completionMin" type="number" step="0.01" placeholder="Min" />
+                  <input data-range="completionMax" type="number" step="0.01" placeholder="Max" />
+                </div>
+              </label>
+              <label>
+                <span>Context</span>
+                <div class="range-pair">
+                  <input data-range="contextMin" type="number" step="1" placeholder="Min" />
+                  <input data-range="contextMax" type="number" step="1" placeholder="Max" />
+                </div>
+              </label>
+              <label>
+                <span>Provider count</span>
+                <div class="range-pair">
+                  <input data-range="providerMin" type="number" step="1" placeholder="Min" />
+                  <input data-range="providerMax" type="number" step="1" placeholder="Max" />
+                </div>
+              </label>
+            </div>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="overview" data-role="overview"></section>
+
+          <section class="narrative-panel" data-role="filter-summary"></section>
+
+          <section class="chart-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Selection Lens</p>
+                <h2>Choosing a model</h2>
+              </div>
+            </div>
+            <div class="chart-grid chart-grid--primary">
+              <article class="chart-card">
+                <header><h3>Input vs output price</h3></header>
+                <canvas data-chart="priceScatter"></canvas>
+              </article>
+              <article class="chart-card">
+                <header><h3>Cost vs context</h3></header>
+                <canvas data-chart="contextScatter"></canvas>
+              </article>
+              <article class="chart-card">
+                <header><h3>Coverage vs reliability</h3></header>
+                <canvas data-chart="coverageReliability"></canvas>
+              </article>
+              <article class="chart-card">
+                <header><h3>Capability coverage</h3></header>
+                <canvas data-chart="capabilityCoverage"></canvas>
+              </article>
+            </div>
+          </section>
+
+          <section class="table-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Model Explorer</p>
+                <h2>Filter and compare</h2>
+              </div>
+              <div class="table-stats" data-role="table-stats"></div>
+            </div>
+            <div class="table-shell" data-role="model-table"></div>
+          </section>
+
+          <section class="chart-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Market Structure</p>
+                <h2>Where the catalog clusters</h2>
+              </div>
+            </div>
+            <div class="chart-grid chart-grid--secondary">
+              <article class="chart-card">
+                <header><h3>Author distribution</h3></header>
+                <canvas data-chart="authorDistribution"></canvas>
+              </article>
+              <article class="chart-card">
+                <header><h3>Price band distribution</h3></header>
+                <canvas data-chart="priceBandDistribution"></canvas>
+              </article>
+              <article class="chart-card">
+                <header><h3>Input modality mix</h3></header>
+                <canvas data-chart="modalityDistribution"></canvas>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <aside class="detail-drawer is-hidden" data-role="detail-drawer">
+        <div class="detail-drawer__empty">
+          <h2>Model detail</h2>
+          <p>Select a row or chart point to inspect provider-level details.</p>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>
